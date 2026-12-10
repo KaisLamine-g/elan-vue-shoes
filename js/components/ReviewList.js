@@ -1,32 +1,23 @@
-/*
-    LESSON 11 - Displaying the reviews (bonus lesson)
-    Receives the reviews array as a PROP and renders it with v-for.
-*/
-app.component('review-list', {
-    props: {
-        reviews: {
-            type: Array,
-            required: true
-        }
-    },
-    template:
-        /*html*/
-        `<div class="review-list">
-            <h3>Reviews ({{ reviews.length }})</h3>
-            <ul>
-                <li v-for="(review, index) in reviews" :key="index">
-                    <p class="review-head">
-                        <strong>{{ review.name }}</strong>
-                        <span class="stars" :aria-label="review.rating + ' out of 5'">{{ stars(review.rating) }}</span>
-                    </p>
-                    <p>"{{ review.review }}"</p>
-                    <p class="small">Recommends it: {{ review.recommend }}</p>
-                </li>
-            </ul>
-        </div>`,
-    methods: {
-        stars(rating) {
-            return '★'.repeat(rating) + '☆'.repeat(5 - rating);
-        }
-    }
+// =====================================================
+// Composant <review-list> — affiche les avis reçus en props
+// =====================================================
+app.component("review-list", {
+  props: {
+    reviews: { type: Array, required: true }
+  },
+
+  template:
+    /*html*/
+    `<div class="reviews">
+      <h3 class="form__title">Avis clients <span class="muted">({{ reviews.length }})</span></h3>
+      <transition-group name="list" tag="ul" class="reviews__list">
+        <li v-for="(review, index) in reviews" :key="review.name + index" class="review">
+          <p class="review__stars" :aria-label="review.rating + ' sur 5'">
+            <span v-for="n in 5" :key="n" :class="{ 'star--off': n > review.rating }">★</span>
+          </p>
+          <p class="review__text">« {{ review.review }} »</p>
+          <p class="review__meta">{{ review.name }} · Recommande : {{ review.recommend }}</p>
+        </li>
+      </transition-group>
+    </div>`
 });
