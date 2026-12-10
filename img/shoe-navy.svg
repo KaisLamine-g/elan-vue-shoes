@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 220" role="img" aria-label="Élan Court Classic sneaker, Midnight Navy">
+  <ellipse cx="170" cy="196" rx="140" ry="10" fill="#000" opacity="0.12"/>
+  <!-- sole -->
+  <path d="M26 150 Q24 178 52 182 L292 182 Q318 180 316 156 L312 146 L28 146 Z" fill="#f4f3ef"/>
+  <path d="M28 164 L314 164" stroke="#000" stroke-opacity="0.12" stroke-width="2"/>
+  <path d="M40 174 L300 174" stroke="#000" stroke-opacity="0.08" stroke-width="2" stroke-dasharray="6 6"/>
+  <!-- upper -->
+  <path d="M30 148 C28 110 58 100 104 96 L150 66 Q160 58 176 60 L222 70 Q248 52 274 54 Q292 56 296 76 L306 148 Z" fill="#1f2a44"/>
+  <!-- toe cap -->
+  <path d="M30 148 C28 118 52 110 92 110 L112 148 Z" fill="#16202e"/>
+  <!-- tongue -->
+  <path d="M150 66 Q148 40 170 36 Q190 34 190 60 L176 60 Z" fill="#16202e"/>
+  <!-- side stripe -->
+  <path d="M118 140 Q176 96 262 88 Q214 112 158 142 Z" fill="#f4f3ef"/>
+  <!-- heel tab -->
+  <path d="M274 54 Q294 54 298 74 L306 132 L284 130 Z" fill="#ff6b4a"/>
+  <!-- eyelets + laces -->
+  <g fill="#16202e">
+    <circle cx="158" cy="76" r="3"/><circle cx="172" cy="80" r="3"/><circle cx="186" cy="84" r="3"/><circle cx="200" cy="88" r="3"/>
+    <circle cx="146" cy="86" r="3"/><circle cx="160" cy="92" r="3"/><circle cx="174" cy="98" r="3"/><circle cx="188" cy="104" r="3"/>
+  </g>
+  <g stroke="#f4f3ef" stroke-width="3.5" stroke-linecap="round">
+    <line x1="158" y1="76" x2="146" y2="86"/><line x1="172" y1="80" x2="160" y2="92"/>
+    <line x1="186" y1="84" x2="174" y2="98"/><line x1="200" y1="88" x2="188" y2="104"/>
+  </g>
+  <!-- stitching -->
+  <path d="M40 140 C40 118 62 114 96 114" stroke="#fff" stroke-opacity="0.5" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>
+  <text x="250" y="140" text-anchor="middle" font-family="Georgia, serif" font-size="13" font-weight="700" fill="#f4f3ef" opacity="0.9">élan</text>
+</svg>
