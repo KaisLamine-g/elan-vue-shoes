@@ -1,0 +1,718 @@
+/*
+    Élan Footwear - styles.css
+    ===========================
+    Responsive Web Design (RWD) with a MOBILE-FIRST approach:
+    1. The global rules below are written for small screens (phones).
+    2. Media queries at the bottom ADD rules for bigger screens:
+        - min-width: 768px  => tablets
+        - min-width: 1024px => laptops / desktops
+    No framework is used: only CSS Grid, Flexbox and media queries.
+*/
+
+/* ---------- Variables (custom properties) ---------- */
+:root {
+    --ink: #16202e;
+    --navy: #1f2a44;
+    --coral: #ff6b4a;
+    --mist: #eef1f5;
+    --paper: #ffffff;
+    --mint: #1f8a70;
+    --warn: #d98a00;
+    --danger: #d1364b;
+    --line: #dde3ea;
+    --radius: 12px;
+    --shadow: 0 4px 18px rgba(22, 32, 46, 0.12);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", "DejaVu Sans", Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--ink);
+    background-color: var(--mist);
+}
+
+/* Hides the raw {{ }} until Vue has mounted the app */
+[v-cloak] {
+    display: none;
+}
+
+h1,
+h2,
+h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.25;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: var(--navy);
+}
+
+.small {
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+/* Text for screen readers only */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+}
+
+/* ---------- Page layout (CSS Grid) ---------- */
+div.wrapper {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+        "header"
+        "hero"
+        "main"
+        "aside"
+        "footer";
+}
+
+.site-header {
+    grid-area: header;
+}
+
+.hero {
+    grid-area: hero;
+}
+
+.main-content {
+    grid-area: main;
+}
+
+.main-sidebar {
+    grid-area: aside;
+}
+
+.site-footer {
+    grid-area: footer;
+}
+
+/* ---------- Header + navigation ---------- */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    background-color: var(--ink);
+    color: var(--mist);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--mist);
+    text-decoration: none;
+    font-family: Georgia, serif;
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin-right: auto;
+}
+
+.brand-logo {
+    width: 36px;
+    height: 36px;
+}
+
+.cart {
+    order: 2;
+    background-color: var(--coral);
+    color: var(--ink);
+    font-weight: bold;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+    transition: transform 0.2s;
+}
+
+.cart-bump {
+    transform: scale(1.15);
+}
+
+.menu-toggle {
+    order: 3;
+    background: none;
+    border: 2px solid var(--coral);
+    border-radius: 6px;
+    padding: 6px 8px;
+    cursor: pointer;
+}
+
+.menu-toggle .bar {
+    display: block;
+    width: 22px;
+    height: 3px;
+    margin: 4px 0;
+    background-color: var(--coral);
+}
+
+/* On phones, the menu is hidden until the "open" class is added by Vue */
+.main-nav {
+    order: 4;
+    width: 100%;
+    display: none;
+}
+
+.main-nav.open {
+    display: block;
+}
+
+.main-nav ul {
+    list-style: none;
+}
+
+.main-nav a {
+    display: block;
+    padding: 0.6rem 0.25rem;
+    color: var(--mist);
+    text-decoration: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.main-nav a:hover,
+.main-nav a:focus {
+    color: var(--coral);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+    padding: 3rem 1.25rem;
+    color: var(--mist);
+    background:
+        linear-gradient(135deg, rgba(22, 32, 46, 0.94), rgba(31, 42, 68, 0.88)),
+        radial-gradient(circle at 80% 20%, var(--coral), transparent 60%);
+}
+
+.hero h1 {
+    font-size: 2rem;
+    margin: 0.5rem 0 1rem;
+}
+
+.hero p {
+    max-width: 38rem;
+}
+
+.eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-size: 0.8rem;
+    color: var(--coral);
+}
+
+/* ---------- Buttons ---------- */
+.button {
+    display: inline-block;
+    margin-top: 1.25rem;
+    padding: 0.7rem 1.4rem;
+    border: 2px solid var(--navy);
+    border-radius: 999px;
+    background-color: var(--navy);
+    color: var(--mist);
+    font-size: 1rem;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.button:hover {
+    background-color: var(--ink);
+}
+
+.button:active {
+    transform: scale(0.97);
+}
+
+.hero .button {
+    background-color: var(--coral);
+    border-color: var(--coral);
+    color: var(--paper);
+}
+
+.button-outline {
+    background-color: transparent;
+    color: var(--navy);
+}
+
+.button-outline:hover {
+    color: var(--mist);
+}
+
+/* Lesson 7: this class is bound with :class when a button cannot be used */
+.disabled-button,
+.disabled-button:hover {
+    background-color: #d5dbe3;
+    border-color: #d5dbe3;
+    color: #7a8594;
+    cursor: not-allowed;
+}
+
+/* ---------- Main content ---------- */
+.main-content {
+    padding: 1.5rem 1rem;
+}
+
+.member-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    font-weight: bold;
+}
+
+/* Toggle switch (checkbox bound with v-model) */
+.switch {
+    position: relative;
+    width: 48px;
+    height: 26px;
+    flex-shrink: 0;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    inset: 0;
+    background-color: #c3cbd6;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.slider::before {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    left: 3px;
+    top: 3px;
+    background-color: white;
+    border-radius: 50%;
+    transition: transform 0.2s;
+}
+
+.switch input:checked+.slider {
+    background-color: var(--mint);
+}
+
+.switch input:checked+.slider::before {
+    transform: translateX(22px);
+}
+
+.switch input:focus-visible+.slider {
+    outline: 3px solid var(--coral);
+}
+
+/* ---------- Product display component ---------- */
+.product-display {
+    background-color: var(--paper);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1.25rem;
+}
+
+.product-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.product-image {
+    position: relative;
+    background-color: var(--mist);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+}
+
+.product-image img {
+    width: 100%;
+    max-width: 280px;
+    margin: auto;
+    transition: filter 0.3s;
+}
+
+/* Lesson 7: bound with :class="{ 'out-of-stock-img': !inStock }" */
+.out-of-stock-img {
+    filter: grayscale(1);
+    opacity: 0.5;
+}
+
+.sale-badge {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background-color: var(--danger);
+    color: white;
+    font-size: 0.8rem;
+    font-weight: bold;
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
+}
+
+.product-info h2 {
+    font-size: 1.6rem;
+}
+
+.product-info h3 {
+    margin-top: 1rem;
+    font-size: 1.05rem;
+}
+
+.color-name {
+    color: var(--coral);
+    font-weight: bold;
+}
+
+.price {
+    font-size: 1.4rem;
+    margin: 0.5rem 0;
+}
+
+.old-price {
+    text-decoration: line-through;
+    color: #8a93a0;
+    font-size: 1rem;
+    margin-right: 0.4rem;
+}
+
+.stock {
+    font-weight: bold;
+}
+
+.stock.in {
+    color: var(--mint);
+}
+
+.stock.low {
+    color: var(--warn);
+}
+
+.stock.out {
+    color: var(--danger);
+}
+
+.details-list {
+    margin: 0.75rem 0 0 1.25rem;
+}
+
+.variant-list,
+.size-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.4rem;
+}
+
+.color-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 3px solid var(--line);
+    cursor: pointer;
+}
+
+/* Lesson 7: the selected variant */
+.color-circle.active {
+    border-color: var(--ink);
+    box-shadow: 0 0 0 3px var(--coral);
+}
+
+.size-btn {
+    padding: 0.4rem 0.9rem;
+    border: 2px solid var(--line);
+    border-radius: 8px;
+    background: white;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.size-active {
+    border-color: var(--navy);
+    background-color: var(--mist);
+    font-weight: bold;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.in-cart {
+    margin-top: 0.75rem;
+    color: var(--mint);
+}
+
+.more-link {
+    margin-top: 1rem;
+}
+
+/* ---------- Reviews ---------- */
+.reviews-area {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+}
+
+.review-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    background-color: var(--mist);
+    padding: 1.25rem;
+    border-radius: var(--radius);
+}
+
+.review-form input:not([type="submit"]),
+.review-form textarea,
+.review-form select {
+    font: inherit;
+    padding: 0.5rem;
+    border: 1px solid #c3cbd6;
+    border-radius: 6px;
+    background: white;
+}
+
+.review-form .button {
+    align-self: flex-start;
+}
+
+.form-error {
+    color: var(--danger);
+    font-weight: bold;
+}
+
+.review-list ul {
+    list-style: none;
+}
+
+.review-list li {
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.review-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.stars {
+    color: var(--coral);
+    letter-spacing: 2px;
+}
+
+/* ---------- Aside ---------- */
+.main-sidebar {
+    margin: 0 1rem 1.5rem;
+    padding: 1.25rem;
+    background-color: var(--ink);
+    color: var(--mist);
+    border-radius: var(--radius);
+}
+
+.main-sidebar h2 {
+    color: var(--coral);
+    margin-bottom: 0.5rem;
+}
+
+.main-sidebar h2:not(:first-child) {
+    margin-top: 1.5rem;
+}
+
+.main-sidebar dt {
+    font-weight: bold;
+    margin-top: 0.6rem;
+}
+
+.guide-steps {
+    margin-left: 1.25rem;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+    text-align: center;
+    padding: 1.5rem 1rem;
+    background-color: var(--ink);
+    color: var(--mist);
+}
+
+/* ---------- Hero illustration ---------- */
+.hero {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-shoe {
+    display: none;
+}
+
+/* ---------- Stock by colorway (shoe stock management) ---------- */
+.stock-table {
+    list-style: none;
+    margin-top: 0.4rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.stock-table li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 0.8rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.stock-table li:last-child {
+    border-bottom: none;
+}
+
+.stock-table strong {
+    margin-left: auto;
+}
+
+.stock-table .in {
+    color: var(--mint);
+}
+
+.stock-table .low {
+    color: var(--warn);
+}
+
+.stock-table .out {
+    color: var(--danger);
+}
+
+.dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    flex-shrink: 0;
+}
+
+/* =====================================================
+   MEDIA QUERIES
+   ===================================================== */
+
+/* Tablets (768px and up) */
+@media screen and (min-width: 768px) {
+
+    /* the menu is always visible, no hamburger button */
+    .menu-toggle {
+        display: none;
+    }
+
+    .main-nav,
+    .main-nav.open {
+        display: block;
+        width: auto;
+        order: 1;
+    }
+
+    .main-nav ul {
+        display: flex;
+        gap: 1.25rem;
+    }
+
+    .main-nav a {
+        border-top: none;
+        padding: 0;
+    }
+
+    .hero {
+        padding: 4.5rem 2.5rem;
+    }
+
+    .hero h1 {
+        font-size: 2.75rem;
+    }
+
+    .hero-text {
+        position: relative;
+        z-index: 1;
+        max-width: 55%;
+    }
+
+    .hero-shoe {
+        display: block;
+        position: absolute;
+        right: -2rem;
+        bottom: 0.5rem;
+        width: 46%;
+        max-width: 460px;
+        transform: rotate(-8deg);
+        filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.35));
+    }
+
+    .product-container {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+
+    .product-image,
+    .product-info {
+        flex: 1;
+    }
+
+    .reviews-area {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* Laptops / desktops (1024px and up): the aside moves next to the main content */
+@media screen and (min-width: 1024px) {
+    div.wrapper {
+        grid-template-columns: 3fr 1fr;
+        grid-template-areas:
+            "header header"
+            "hero hero"
+            "main aside"
+            "footer footer";
+        column-gap: 1.5rem;
+    }
+
+    .main-content {
+        padding: 2rem 0 2rem 1.5rem;
+    }
+
+    .main-sidebar {
+        margin: 2rem 1.5rem 2rem 0;
+        align-self: start;
+        position: sticky;
+        top: 80px;
+    }
+}
