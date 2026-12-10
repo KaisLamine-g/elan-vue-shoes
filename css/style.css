@@ -826,3 +826,8 @@ h1, h2, h3, p { margin: 0; }
   .inventory { padding: 22px; }
   .topbar { font-size: 0.7rem; }
 }
+
+/* Correctif : les noms du tableau ne doivent pas se faire écraser */
+.table__product img,
+.table__product strong { flex: none; }
+.table { min-width: 620px; }
