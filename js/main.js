@@ -1,19 +1,19 @@
 // =====================================================
-// ÉLAN — Application principale (Vue 3, Options API, CDN)
+// ÉLAN — Main application (Vue 3, Options API, CDN)
 // =====================================================
-// Leçon 1 : création de l'application avec Vue.createApp()
-// Les composants sont enregistrés dans js/components/*.js
-// puis l'application est montée dans index.html : app.mount("#app")
+// Lesson 1: creating the app with Vue.createApp()
+// Components are registered in js/components/*.js
+// then the app is mounted in index.html: app.mount("#app")
 
-const STORAGE_KEY = "elan-inventory-v1";
+const STORAGE_KEY = "elan-inventory-en-v1";
 
-// Lecture sécurisée du localStorage (peut être bloqué selon le navigateur)
+// Safe read from localStorage (may be blocked depending on the browser)
 function loadInventory() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) return JSON.parse(saved);
   } catch (e) {
-    /* on ignore : on repart des données de départ */
+    /* ignored: we start again from the initial data */
   }
   return JSON.parse(JSON.stringify(INITIAL_SHOES));
 }
@@ -21,25 +21,25 @@ function loadInventory() {
 const app = Vue.createApp({
   data() {
     return {
-      // Leçon 1 : données affichées avec {{ }}
+      // Lesson 1: data displayed with {{ }}
       brand: "élan",
-      tagline: "Marcher. Autrement.",
+      tagline: "Walk. Differently.",
       promoCode: "ELAN25",
 
-      // Leçon 2 : attributs liés avec v-bind
+      // Lesson 2: attributes bound with v-bind
       heroImage: HERO_IMAGE,
       bandImage: BAND_IMAGE,
 
-      // Catalogue géré par la boutique
+      // Catalog managed by the store
       shoes: loadInventory(),
 
-      // Filtres du catalogue
-      categories: ["Toutes", "Lifestyle", "Running", "Boots", "Basket"],
-      activeCategory: "Toutes",
+      // Catalog filters
+      categories: ["All", "Lifestyle", "Running", "Boots", "Sneakers"],
+      activeCategory: "All",
       search: "",
       sortBy: "featured",
 
-      // Panier
+      // Cart
       cart: [],
       cartOpen: false,
       orderPlaced: false,
@@ -52,13 +52,13 @@ const app = Vue.createApp({
     };
   },
 
-  // Leçon 7 : propriétés calculées
+  // Lesson 7: computed properties
   computed: {
     filteredShoes() {
       const term = this.search.trim().toLowerCase();
       let list = this.shoes.filter((shoe) => {
         const okCategory =
-          this.activeCategory === "Toutes" || shoe.category === this.activeCategory;
+          this.activeCategory === "All" || shoe.category === this.activeCategory;
         const okSearch =
           !term ||
           shoe.name.toLowerCase().includes(term) ||
@@ -89,7 +89,7 @@ const app = Vue.createApp({
     lowStockCount() {
       return this.shoes.filter((s) => s.stock > 0 && s.stock <= 5).length;
     },
-    // Parallaxe du héros : style calculé à partir du scroll
+    // Hero parallax: style computed from the scroll position
     heroShoeStyle() {
       const y = Math.min(this.scrollY, 900);
       return {
@@ -102,7 +102,7 @@ const app = Vue.createApp({
     }
   },
 
-  // Persistance de l'inventaire à chaque modification
+  // Save the inventory on every change
   watch: {
     shoes: {
       deep: true,
@@ -110,27 +110,27 @@ const app = Vue.createApp({
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(value));
         } catch (e) {
-          /* stockage indisponible : on continue sans sauvegarde */
+          /* storage unavailable: carry on without saving */
         }
       }
     }
   },
 
-  // Leçon 5 : méthodes appelées par les événements
+  // Lesson 5: methods called by events
   methods: {
     formatPrice(value) {
-      return new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(value);
+      return new Intl.NumberFormat("en-US", { style: "currency", currency: "EUR" }).format(value);
     },
     setCategory(category) {
       this.activeCategory = category;
     },
 
-    // Leçon 10 : reçoit l'événement émis par un composant enfant
+    // Lesson 10: receives the event emitted by a child component
     addToCart(payload) {
       const shoe = this.shoes.find((s) => s.id === payload.id);
       if (shoe) {
-        if (shoe.stock <= 0) return this.showToast("Ce modèle est en rupture de stock.");
-        shoe.stock--; // la vente met à jour l'inventaire
+        if (shoe.stock <= 0) return this.showToast("This model is out of stock.");
+        shoe.stock--; // a sale updates the inventory
       }
       const key = `${payload.id}-${payload.size}-${payload.colorName || ""}`;
       const line = this.cart.find((item) => item.key === key);
@@ -139,11 +139,11 @@ const app = Vue.createApp({
       } else {
         this.cart.push({ ...payload, key, quantity: 1 });
       }
-      this.showToast(`${payload.name} ajoutée au panier`);
+      this.showToast(`${payload.name} added to cart`);
     },
     removeFromCart(item) {
       const shoe = this.shoes.find((s) => s.id === item.id);
-      if (shoe) shoe.stock += item.quantity; // on remet les paires en stock
+      if (shoe) shoe.stock += item.quantity; // put the pairs back in stock
       this.cart = this.cart.filter((line) => line.key !== item.key);
     },
     checkout() {
@@ -155,23 +155,23 @@ const app = Vue.createApp({
       }, 2600);
     },
 
-    // Gestion de l'inventaire (événements du composant inventory-manager)
+    // Inventory management (events from the inventory-manager component)
     updateStock({ id, delta }) {
       const shoe = this.shoes.find((s) => s.id === id);
       if (shoe) shoe.stock = Math.max(0, shoe.stock + delta);
     },
     deleteShoe(id) {
       this.shoes = this.shoes.filter((s) => s.id !== id);
-      this.showToast("Modèle supprimé de l'inventaire");
+      this.showToast("Model removed from inventory");
     },
     addShoe(shoe) {
       const nextId = this.shoes.reduce((max, s) => Math.max(max, s.id), 0) + 1;
       this.shoes.unshift({ ...shoe, id: nextId });
-      this.showToast(`${shoe.name} ajoutée à l'inventaire`);
+      this.showToast(`${shoe.name} added to inventory`);
     },
     resetInventory() {
       this.shoes = JSON.parse(JSON.stringify(INITIAL_SHOES));
-      this.showToast("Inventaire réinitialisé");
+      this.showToast("Inventory reset");
     },
 
     showToast(message) {
@@ -199,7 +199,7 @@ const app = Vue.createApp({
   }
 });
 
-// Directive personnalisée : apparition fluide des éléments au scroll
+// Custom directive: smooth reveal of elements on scroll
 app.directive("reveal", {
   mounted(el, binding) {
     el.classList.add("reveal");
