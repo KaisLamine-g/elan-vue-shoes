@@ -1,42 +1,42 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="élan — maison de chaussures. Collection, modèle iconique et gestion de l'inventaire, en Vue.js.">
-  <title>élan — Chaussures</title>
+  <meta name="description" content="élan — footwear house. Collection, signature model and inventory management, built with Vue.js.">
+  <title>élan — Footwear</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 
-  <!-- Vue 3 via CDN (build globale), comme dans le projet du cours -->
+  <!-- Vue 3 via CDN (global build), as in the course project -->
   <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 </head>
 
 <body>
   <div id="app" v-cloak>
 
-    <!-- ===================== BANDEAU + NAVIGATION ===================== -->
-    <div class="topbar">Livraison offerte dès 100 € · Code <strong>{{ promoCode }}</strong> : −25 % sur la collection hiver</div>
+    <!-- ===================== TOP BAR + NAVIGATION ===================== -->
+    <div class="topbar">Free shipping on orders of €100 or more · Code <strong>{{ promoCode }}</strong> — 25% off the winter collection</div>
 
     <header class="nav" :class="{ 'nav--scrolled': scrolled, 'nav--open': menuOpen }">
       <nav class="nav__inner">
         <ul class="nav__links nav__links--left">
           <li><a href="#collection" @click.prevent="scrollTo('collection')">Collection</a></li>
-          <li><a href="#iconique" @click.prevent="scrollTo('iconique')">Iconique</a></li>
+          <li><a href="#iconique" @click.prevent="scrollTo('iconique')">Signature</a></li>
         </ul>
 
         <a href="#top" class="nav__logo" @click.prevent="scrollTo('top')">{{ brand }}<span>.</span></a>
 
         <ul class="nav__links nav__links--right">
-          <li><a href="#gestion" @click.prevent="scrollTo('gestion')">Gestion</a></li>
-          <li><a href="#avis" @click.prevent="scrollTo('avis')">Avis</a></li>
+          <li><a href="#gestion" @click.prevent="scrollTo('gestion')">Inventory</a></li>
+          <li><a href="#avis" @click.prevent="scrollTo('avis')">Reviews</a></li>
         </ul>
 
         <div class="nav__actions">
-          <button type="button" class="icon-btn" aria-label="Ouvrir le panier" @click="cartOpen = true">
+          <button type="button" class="icon-btn" aria-label="Open cart" @click="cartOpen = true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
             <transition name="pop">
               <span v-if="cartCount > 0" :key="cartCount" class="icon-btn__badge">{{ cartCount }}</span>
@@ -51,49 +51,49 @@
       <transition name="slide-down">
         <ul v-show="menuOpen" class="nav__mobile">
           <li><a href="#collection" @click.prevent="scrollTo('collection')">Collection</a></li>
-          <li><a href="#iconique" @click.prevent="scrollTo('iconique')">Iconique</a></li>
-          <li><a href="#gestion" @click.prevent="scrollTo('gestion')">Gestion</a></li>
-          <li><a href="#avis" @click.prevent="scrollTo('avis')">Avis</a></li>
+          <li><a href="#iconique" @click.prevent="scrollTo('iconique')">Signature</a></li>
+          <li><a href="#gestion" @click.prevent="scrollTo('gestion')">Inventory</a></li>
+          <li><a href="#avis" @click.prevent="scrollTo('avis')">Reviews</a></li>
         </ul>
       </transition>
     </header>
 
     <main id="top">
 
-      <!-- ===================== HÉROS IMMERSIF ===================== -->
+      <!-- ===================== IMMERSIVE HERO ===================== -->
       <section class="hero">
         <div class="hero__glow"></div>
         <div class="hero__text" :style="heroTextStyle">
-          <p class="eyebrow eyebrow--light">Collection Hiver 2026</p>
+          <p class="eyebrow eyebrow--light">Winter 2026 Collection</p>
           <h1 class="hero__title">{{ tagline }}</h1>
-          <p class="hero__subtitle">Des chaussures pensées dans le moindre détail. Et une boutique gérée avec la même précision.</p>
+          <p class="hero__subtitle">Footwear designed down to the smallest detail. And a store managed with the same precision.</p>
           <div class="hero__ctas">
-            <a href="#collection" class="btn btn--light" @click.prevent="scrollTo('collection')">Découvrir</a>
-            <a href="#gestion" class="btn btn--ghost" @click.prevent="scrollTo('gestion')">Gérer le stock</a>
+            <a href="#collection" class="btn btn--light" @click.prevent="scrollTo('collection')">Explore</a>
+            <a href="#gestion" class="btn btn--ghost" @click.prevent="scrollTo('gestion')">Manage inventory</a>
           </div>
-          <p class="hero__code">−25 % avec le code <span>{{ promoCode }}</span></p>
+          <p class="hero__code">25% off with code <span>{{ promoCode }}</span></p>
         </div>
-        <img class="hero__shoe" :src="heroImage" alt="Basket noire et rouge en lévitation" :style="heroShoeStyle">
+        <img class="hero__shoe" :src="heroImage" alt="Levitating black and red sneaker" :style="heroShoeStyle">
         <div class="hero__scroll" aria-hidden="true"><span></span></div>
       </section>
 
-      <!-- ===================== MANIFESTE ===================== -->
+      <!-- ===================== MANIFESTO ===================== -->
       <section class="statement">
         <p class="statement__text" v-reveal>
-          Chaque paire est <span>dessinée</span>, <span>suivie</span> et <span>gérée</span> avec précision. Du premier croquis à votre porte.
+          Every pair is <span>designed</span>, <span>tracked</span> and <span>managed</span> with precision. From the first sketch to your doorstep.
         </p>
         <div class="stats">
           <div class="stat" v-reveal="0">
             <p class="stat__value">{{ shoes.length }}</p>
-            <p class="stat__label">modèles</p>
+            <p class="stat__label">models</p>
           </div>
           <div class="stat" v-reveal="120">
             <p class="stat__value">{{ totalPairs }}</p>
-            <p class="stat__label">paires en stock</p>
+            <p class="stat__label">pairs in stock</p>
           </div>
           <div class="stat" v-reveal="240">
             <p class="stat__value">48 h</p>
-            <p class="stat__label">livraison</p>
+            <p class="stat__label">delivery</p>
           </div>
         </div>
       </section>
@@ -101,8 +101,8 @@
       <!-- ===================== COLLECTION ===================== -->
       <section id="collection" class="section">
         <header class="section__head" v-reveal>
-          <p class="eyebrow">La collection</p>
-          <h2 class="section__title">Trouvez votre paire.</h2>
+          <p class="eyebrow">The collection</p>
+          <h2 class="section__title">Find your pair.</h2>
         </header>
 
         <div class="toolbar" v-reveal>
@@ -116,17 +116,17 @@
               @click="setCategory(category)">{{ category }}</button>
           </div>
           <div class="toolbar__right">
-            <input v-model="search" class="search" type="search" placeholder="Rechercher un modèle" aria-label="Rechercher">
-            <select v-model="sortBy" class="select" aria-label="Trier">
-              <option value="featured">Sélection</option>
-              <option value="price-asc">Prix croissant</option>
-              <option value="price-desc">Prix décroissant</option>
-              <option value="stock">Stock disponible</option>
+            <input v-model="search" class="search" type="search" placeholder="Search for a model" aria-label="Search">
+            <select v-model="sortBy" class="select" aria-label="Sort">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: low to high</option>
+              <option value="price-desc">Price: high to low</option>
+              <option value="stock">Available stock</option>
             </select>
           </div>
         </div>
 
-        <p class="results">{{ filteredShoes.length }} modèle<span v-if="filteredShoes.length > 1">s</span></p>
+        <p class="results">{{ filteredShoes.length }} model<span v-if="filteredShoes.length > 1">s</span></p>
 
         <transition-group v-if="filteredShoes.length" name="grid" tag="div" class="grid">
           <shoe-card
@@ -135,45 +135,45 @@
             :shoe="shoe"
             @add-to-cart="addToCart"></shoe-card>
         </transition-group>
-        <p v-else class="empty">Aucun modèle ne correspond à votre recherche.</p>
+        <p v-else class="empty">No models match your search.</p>
       </section>
 
-      <!-- ===================== BANDE IMMERSIVE ===================== -->
+      <!-- ===================== IMMERSIVE BANNER ===================== -->
       <section class="band" :style="{ backgroundImage: 'url(' + bandImage + ')' }">
         <div class="band__overlay"></div>
         <div class="band__content" v-reveal>
-          <h2 class="band__title">Conçues pour durer.</h2>
-          <p class="band__text">Cuirs tannés végétal, semelles remplaçables, réparation à vie.</p>
+          <h2 class="band__title">Built to last.</h2>
+          <p class="band__text">Vegetable-tanned leather, replaceable soles, lifetime repairs.</p>
         </div>
       </section>
 
-      <!-- ===================== PRODUIT ICONIQUE ===================== -->
+      <!-- ===================== SIGNATURE PRODUCT ===================== -->
       <section id="iconique" class="section section--soft">
         <product-display :premium="cartTotal >= 100" @add-to-cart="addToCart"></product-display>
       </section>
 
-      <!-- ===================== GESTION DU STOCK ===================== -->
+      <!-- ===================== INVENTORY MANAGEMENT ===================== -->
       <section id="gestion" class="section">
         <header class="section__head" v-reveal>
-          <p class="eyebrow">Espace gestion</p>
-          <h2 class="section__title">Votre stock, en un coup d'œil.</h2>
+          <p class="eyebrow">Inventory management</p>
+          <h2 class="section__title">Your inventory, at a glance.</h2>
         </header>
 
         <div class="kpis">
           <div class="kpi" v-reveal="0">
-            <p class="kpi__label">Paires en stock</p>
+            <p class="kpi__label">Pairs in stock</p>
             <p class="kpi__value">{{ totalPairs }}</p>
           </div>
           <div class="kpi" v-reveal="80">
-            <p class="kpi__label">Valeur du stock</p>
+            <p class="kpi__label">Inventory value</p>
             <p class="kpi__value">{{ formatPrice(stockValue) }}</p>
           </div>
           <div class="kpi" :class="{ 'kpi--alert': lowStockCount > 0 }" v-reveal="160">
-            <p class="kpi__label">Stock faible</p>
+            <p class="kpi__label">Low stock</p>
             <p class="kpi__value">{{ lowStockCount }}</p>
           </div>
           <div class="kpi" :class="{ 'kpi--danger': outOfStockCount > 0 }" v-reveal="240">
-            <p class="kpi__label">En rupture</p>
+            <p class="kpi__label">Out of stock</p>
             <p class="kpi__value">{{ outOfStockCount }}</p>
           </div>
         </div>
@@ -186,44 +186,44 @@
           <add-shoe-form @shoe-added="addShoe"></add-shoe-form>
         </div>
 
-        <p class="reset"><button type="button" class="link-btn" @click="resetInventory">Réinitialiser l'inventaire</button></p>
+        <p class="reset"><button type="button" class="link-btn" @click="resetInventory">Reset inventory</button></p>
       </section>
     </main>
 
-    <!-- ===================== PIED DE PAGE ===================== -->
+    <!-- ===================== FOOTER ===================== -->
     <footer class="footer">
       <div class="footer__inner">
         <p class="nav__logo nav__logo--footer">{{ brand }}<span>.</span></p>
-        <p class="muted">Projet Vue.js — HTML, CSS, JavaScript et Vue 3. Photos : Unsplash.</p>
-        <p class="muted">© 2026 élan. Tous droits réservés.</p>
+        <p class="muted">Vue.js project — HTML, CSS, JavaScript and Vue 3. Photos: Unsplash.</p>
+        <p class="muted">© 2026 élan. All rights reserved.</p>
       </div>
     </footer>
 
-    <!-- ===================== PANIER (tiroir) ===================== -->
+    <!-- ===================== CART (drawer) ===================== -->
     <transition name="fade">
       <div v-if="cartOpen" class="overlay" @click="cartOpen = false"></div>
     </transition>
     <transition name="drawer">
-      <aside v-if="cartOpen" class="drawer" aria-label="Panier">
+      <aside v-if="cartOpen" class="drawer" aria-label="Cart">
         <div class="drawer__head">
-          <h3>Panier <span class="muted">({{ cartCount }})</span></h3>
-          <button type="button" class="icon-btn" aria-label="Fermer" @click="cartOpen = false">✕</button>
+          <h3>Cart <span class="muted">({{ cartCount }})</span></h3>
+          <button type="button" class="icon-btn" aria-label="Close" @click="cartOpen = false">✕</button>
         </div>
 
         <div v-if="orderPlaced" class="drawer__done">
           <p class="drawer__check">✓</p>
-          <p>Commande confirmée. Merci !</p>
+          <p>Order confirmed. Thank you!</p>
         </div>
 
         <template v-else>
-          <p v-if="cart.length === 0" class="empty">Votre panier est vide.</p>
+          <p v-if="cart.length === 0" class="empty">Your cart is empty.</p>
           <transition-group v-else name="list" tag="ul" class="drawer__list">
             <li v-for="item in cart" :key="item.key" class="line">
               <img :src="item.image" :alt="item.name">
               <div class="line__info">
                 <p class="line__name">{{ item.name }}</p>
-                <p class="muted">Pointure {{ item.size }} · × {{ item.quantity }}</p>
-                <button type="button" class="link-btn" @click="removeFromCart(item)">Retirer</button>
+                <p class="muted">Size {{ item.size }} · × {{ item.quantity }}</p>
+                <button type="button" class="link-btn" @click="removeFromCart(item)">Remove</button>
               </div>
               <p class="line__price">{{ formatPrice(item.price * item.quantity) }}</p>
             </li>
@@ -234,8 +234,8 @@
               <span>Total</span>
               <strong>{{ formatPrice(cartTotal) }}</strong>
             </div>
-            <p v-show="cartTotal >= 100" class="muted">Livraison offerte</p>
-            <button type="button" class="btn btn--dark btn--wide" @click="checkout">Commander</button>
+            <p v-show="cartTotal >= 100" class="muted">Free shipping</p>
+            <button type="button" class="btn btn--dark btn--wide" @click="checkout">Place order</button>
           </div>
         </template>
       </aside>
@@ -247,7 +247,7 @@
     </transition>
   </div>
 
-  <!-- Données, application, composants, puis montage -->
+  <!-- Data, application, components, then mounting -->
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
   <script src="js/components/ShoeCard.js"></script>
