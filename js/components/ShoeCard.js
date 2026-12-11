@@ -1,7 +1,7 @@
 // =====================================================
-// Composant <shoe-card>
-// Leçon 9 : composant + props
-// Leçon 10 : communication avec le parent ($emit)
+// <shoe-card> component
+// Lesson 9: component + props
+// Lesson 10: communicating with the parent ($emit)
 // =====================================================
 app.component("shoe-card", {
   props: {
@@ -23,7 +23,7 @@ app.component("shoe-card", {
       return this.shoe.stock > 0 && this.shoe.stock <= 5;
     },
     price() {
-      return new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(this.shoe.price);
+      return new Intl.NumberFormat("en-US", { style: "currency", currency: "EUR" }).format(this.shoe.price);
     }
   },
 
@@ -48,7 +48,7 @@ app.component("shoe-card", {
     `<article class="card" :class="{ 'card--soldout': !inStock }">
       <div class="card__media">
         <img :src="shoe.image" :alt="shoe.name" loading="lazy">
-        <span v-if="shoe.isNew" class="card__badge">Nouveau</span>
+        <span v-if="shoe.isNew" class="card__badge">New</span>
       </div>
 
       <div class="card__body">
@@ -69,16 +69,16 @@ app.component("shoe-card", {
         <div class="card__footer">
           <div>
             <p class="card__price">{{ price }}</p>
-            <p v-if="!inStock" class="stock stock--out">Rupture de stock</p>
-            <p v-else-if="lowStock" class="stock stock--low">Plus que {{ shoe.stock }} paires</p>
-            <p v-else class="stock stock--ok">En stock</p>
+            <p v-if="!inStock" class="stock stock--out">Out of stock</p>
+            <p v-else-if="lowStock" class="stock stock--low">Only {{ shoe.stock }} pairs left</p>
+            <p v-else class="stock stock--ok">In stock</p>
           </div>
           <button
             type="button"
             class="btn btn--dark btn--small"
             :class="{ 'btn--disabled': !inStock }"
             :disabled="!inStock"
-            @click="addToCart">Ajouter</button>
+            @click="addToCart">Add</button>
         </div>
       </div>
     </article>`
