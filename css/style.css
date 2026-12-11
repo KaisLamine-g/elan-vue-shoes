@@ -1,7 +1,7 @@
 /* =====================================================
-   élan — Feuille de style
-   Minimalisme inspiré d'Apple : beaucoup d'espace, typographie
-   fine, contrastes nets, transitions douces.
+   élan — Stylesheet
+   Apple-inspired minimalism: lots of space, light typography,
+   sharp contrasts, soft transitions.
    ===================================================== */
 
 :root {
@@ -50,7 +50,7 @@ h1, h2, h3, p { margin: 0; }
 
 .muted { color: var(--ink-soft); font-weight: 400; }
 
-/* ---------- Typographie ---------- */
+/* ---------- Typography ---------- */
 .eyebrow {
   font-size: 0.8rem;
   letter-spacing: 0.18em;
@@ -68,7 +68,7 @@ h1, h2, h3, p { margin: 0; }
   line-height: 1.05;
 }
 
-/* ---------- Boutons ---------- */
+/* ---------- Buttons ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -132,7 +132,7 @@ h1, h2, h3, p { margin: 0; }
   place-items: center;
 }
 
-/* ---------- Bandeau + navigation ---------- */
+/* ---------- Top bar + navigation ---------- */
 .topbar {
   background: var(--night);
   color: rgba(255, 255, 255, 0.75);
@@ -206,7 +206,7 @@ h1, h2, h3, p { margin: 0; }
 }
 .nav__mobile li { padding: 10px 0; border-bottom: 1px solid rgba(127, 127, 127, 0.2); }
 
-/* ---------- Héros ---------- */
+/* ---------- Hero ---------- */
 .hero {
   position: relative;
   min-height: calc(100vh - 100px);
@@ -305,7 +305,7 @@ h1, h2, h3, p { margin: 0; }
   animation: scroll-dot 1.8s ease-in-out infinite;
 }
 
-/* ---------- Manifeste ---------- */
+/* ---------- Statement ---------- */
 .statement {
   max-width: 980px;
   margin: 0 auto;
@@ -342,7 +342,7 @@ h1, h2, h3, p { margin: 0; }
 .section--soft > * { max-width: var(--max); margin-left: auto; margin-right: auto; }
 .section__head { margin-bottom: 56px; }
 
-/* ---------- Barre d'outils de la collection ---------- */
+/* ---------- Collection toolbar ---------- */
 .toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -389,7 +389,7 @@ h1, h2, h3, p { margin: 0; }
 }
 .results { margin: 28px 0 20px; color: var(--ink-soft); font-size: 0.9rem; }
 
-/* ---------- Grille + cartes ---------- */
+/* ---------- Grid + cards ---------- */
 .grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -453,7 +453,7 @@ h1, h2, h3, p { margin: 0; }
 .stock--low { color: var(--warn); }
 .stock--out { color: var(--accent); }
 
-/* Pointures */
+/* Sizes */
 .sizes { display: flex; flex-wrap: wrap; gap: 8px; }
 .size {
   min-width: 46px;
@@ -468,7 +468,7 @@ h1, h2, h3, p { margin: 0; }
 .size--active { background: var(--ink); color: #fff; border-color: var(--ink); }
 .sizes--small .size { min-width: 36px; padding: 5px 6px; font-size: 0.75rem; border-radius: 8px; }
 
-/* ---------- Bande immersive ---------- */
+/* ---------- Immersive band ---------- */
 .band {
   position: relative;
   min-height: 80vh;
@@ -485,7 +485,7 @@ h1, h2, h3, p { margin: 0; }
 .band__title { font-size: clamp(2.6rem, 7vw, 6rem); font-weight: 700; letter-spacing: -0.05em; }
 .band__text { margin-top: 16px; font-size: 1.15rem; font-weight: 300; color: rgba(255, 255, 255, 0.8); }
 
-/* ---------- Produit iconique ---------- */
+/* ---------- Iconic product ---------- */
 .product {
   display: grid;
   grid-template-columns: 1.15fr 1fr;
@@ -532,7 +532,7 @@ h1, h2, h3, p { margin: 0; }
   scroll-margin-top: 90px;
 }
 
-/* Avis */
+/* Reviews */
 .reviews,
 .form,
 .inventory {
@@ -549,7 +549,7 @@ h1, h2, h3, p { margin: 0; }
 .review__text { margin: 6px 0; font-size: 1.02rem; }
 .review__meta { font-size: 0.82rem; color: var(--ink-soft); }
 
-/* Formulaires */
+/* Forms */
 .form { display: flex; flex-direction: column; gap: 16px; }
 .form__title { font-size: 1.3rem; font-weight: 600; letter-spacing: -0.02em; }
 .form__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -561,7 +561,7 @@ h1, h2, h3, p { margin: 0; }
 .radio input { accent-color: var(--ink); }
 .form__error { color: var(--accent); font-size: 0.88rem; }
 
-/* ---------- Gestion ---------- */
+/* ---------- Management ---------- */
 .kpis {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -656,12 +656,12 @@ h1, h2, h3, p { margin: 0; }
 .reset { margin-top: 24px; text-align: right; }
 .empty { color: var(--ink-soft); padding: 40px 0; text-align: center; }
 
-/* ---------- Pied de page ---------- */
+/* ---------- Footer ---------- */
 .footer { background: var(--bg-soft); padding: 60px 24px; font-size: 0.85rem; }
 .footer__inner { max-width: var(--max); margin: 0 auto; display: flex; flex-wrap: wrap; gap: 12px 40px; align-items: center; justify-content: space-between; }
 .nav__logo--footer { font-size: 1.4rem; }
 
-/* ---------- Panier ---------- */
+/* ---------- Cart ---------- */
 .overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.35); backdrop-filter: blur(4px); z-index: 90; }
 .drawer {
   position: fixed;
@@ -717,7 +717,7 @@ h1, h2, h3, p { margin: 0; }
 }
 
 /* =====================================================
-   Animations au scroll + transitions Vue
+   Scroll animations + Vue transitions
    ===================================================== */
 .reveal {
   opacity: 0;
@@ -732,7 +732,7 @@ h1, h2, h3, p { margin: 0; }
 @keyframes scroll-dot { 0% { opacity: 0; transform: translateY(0); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(12px); } }
 @keyframes pop { from { transform: scale(0.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
-/* Grille (filtrage) */
+/* Grid (filtering) */
 .grid-enter-active,
 .grid-leave-active { transition: opacity 0.5s var(--ease), transform 0.5s var(--ease); }
 .grid-enter-from,
@@ -740,13 +740,13 @@ h1, h2, h3, p { margin: 0; }
 .grid-leave-active { position: absolute; visibility: hidden; }
 .grid-move { transition: transform 0.6s var(--ease); }
 
-/* Listes */
+/* Lists */
 .list-enter-active,
 .list-leave-active { transition: all 0.45s var(--ease); }
 .list-enter-from,
 .list-leave-to { opacity: 0; transform: translateX(20px); }
 
-/* Fondu */
+/* Fade */
 .fade-enter-active,
 .fade-leave-active { transition: opacity 0.4s; }
 .fade-enter-from,
@@ -757,19 +757,19 @@ h1, h2, h3, p { margin: 0; }
 .fade-swap-enter-from { opacity: 0; transform: scale(1.04); }
 .fade-swap-leave-to { opacity: 0; }
 
-/* Tiroir */
+/* Drawer */
 .drawer-enter-active,
 .drawer-leave-active { transition: transform 0.55s var(--ease); }
 .drawer-enter-from,
 .drawer-leave-to { transform: translateX(100%); }
 
-/* Menu mobile */
+/* Mobile menu */
 .slide-down-enter-active,
 .slide-down-leave-active { transition: opacity 0.35s, transform 0.45s var(--ease); }
 .slide-down-enter-from,
 .slide-down-leave-to { opacity: 0; transform: translateY(-10px); }
 
-/* Badge du panier */
+/* Cart badge */
 .pop-enter-active { animation: pop 0.4s var(--ease); }
 
 /* Toast */
@@ -778,7 +778,7 @@ h1, h2, h3, p { margin: 0; }
 .toast-enter-from,
 .toast-leave-to { opacity: 0; transform: translate(-50%, 20px); }
 
-/* Accessibilité : moins d'animations si demandé */
+/* Accessibility: fewer animations when requested */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -827,7 +827,7 @@ h1, h2, h3, p { margin: 0; }
   .topbar { font-size: 0.7rem; }
 }
 
-/* Correctif : les noms du tableau ne doivent pas se faire écraser */
+/* Fix: table names must not get squashed */
 .table__product img,
 .table__product strong { flex: none; }
 .table { min-width: 620px; }
