@@ -1,6 +1,6 @@
 // =====================================================
-// Composant <add-shoe-form> — ajouter un modèle à l'inventaire
-// v-model sur chaque champ + validation + $emit("shoe-added")
+// <add-shoe-form> component — add a model to the inventory
+// v-model on each field + validation + $emit("shoe-added")
 // =====================================================
 app.component("add-shoe-form", {
   emits: ["shoe-added"],
@@ -15,7 +15,7 @@ app.component("add-shoe-form", {
       description: "",
       sizesText: "40, 41, 42, 43, 44",
       error: "",
-      categories: ["Lifestyle", "Running", "Boots", "Basket"]
+      categories: ["Lifestyle", "Running", "Boots", "Sneakers"]
     };
   },
 
@@ -37,11 +37,11 @@ app.component("add-shoe-form", {
   methods: {
     onSubmit() {
       if (!this.name.trim() || this.price === null || this.stock === null) {
-        this.error = "Le nom, le prix et le stock sont obligatoires.";
+        this.error = "Name, price and stock are required.";
         return;
       }
       if (this.price <= 0 || this.stock < 0) {
-        this.error = "Le prix doit être positif et le stock ne peut pas être négatif.";
+        this.error = "Price must be positive and stock cannot be negative.";
         return;
       }
 
@@ -51,7 +51,7 @@ app.component("add-shoe-form", {
         price: this.price,
         stock: this.stock,
         image: this.preview,
-        description: this.description.trim() || "Nouveau modèle de la collection.",
+        description: this.description.trim() || "New model in the collection.",
         sizes: this.sizes.length ? this.sizes : [40, 41, 42],
         isNew: true
       });
@@ -68,22 +68,22 @@ app.component("add-shoe-form", {
   template:
     /*html*/
     `<form class="form add-form" @submit.prevent="onSubmit">
-      <h3 class="form__title">Ajouter un modèle</h3>
+      <h3 class="form__title">Add a model</h3>
 
       <label class="field">
-        <span>Nom du modèle</span>
-        <input v-model="name" type="text" placeholder="Ex. Élan Runner">
+        <span>Model name</span>
+        <input v-model="name" type="text" placeholder="E.g. Élan Runner">
       </label>
 
       <div class="form__grid">
         <label class="field">
-          <span>Catégorie</span>
+          <span>Category</span>
           <select v-model="category">
             <option v-for="c in categories" :key="c" :value="c">{{ c }}</option>
           </select>
         </label>
         <label class="field">
-          <span>Prix (€)</span>
+          <span>Price (€)</span>
           <input v-model.number="price" type="number" min="1" placeholder="149">
         </label>
         <label class="field">
@@ -91,31 +91,31 @@ app.component("add-shoe-form", {
           <input v-model.number="stock" type="number" min="0" placeholder="10">
         </label>
         <label class="field">
-          <span>Pointures</span>
+          <span>Sizes</span>
           <input v-model="sizesText" type="text">
         </label>
       </div>
 
       <label class="field">
-        <span>URL de l'image (optionnel)</span>
+        <span>Image URL (optional)</span>
         <input v-model="image" type="url" placeholder="https://…">
       </label>
 
       <label class="field">
         <span>Description</span>
-        <textarea v-model="description" rows="2" placeholder="Matières, usage…"></textarea>
+        <textarea v-model="description" rows="2" placeholder="Materials, use…"></textarea>
       </label>
 
       <div class="add-form__preview">
-        <img :src="preview" alt="Aperçu du modèle">
+        <img :src="preview" alt="Model preview">
         <div>
           <p class="card__category">{{ category }}</p>
-          <p class="add-form__name">{{ name || 'Nom du modèle' }}</p>
-          <p class="muted">{{ sizes.length }} pointure(s) · {{ stock || 0 }} paire(s)</p>
+          <p class="add-form__name">{{ name || 'Model name' }}</p>
+          <p class="muted">{{ sizes.length }} size(s) · {{ stock || 0 }} pair(s)</p>
         </div>
       </div>
 
       <p v-if="error" class="form__error">{{ error }}</p>
-      <button class="btn btn--dark btn--wide" type="submit">Ajouter à l'inventaire</button>
+      <button class="btn btn--dark btn--wide" type="submit">Add to inventory</button>
     </form>`
 });
