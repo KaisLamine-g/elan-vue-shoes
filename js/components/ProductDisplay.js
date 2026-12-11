@@ -1,7 +1,7 @@
 // =====================================================
-// Composant <product-display> — le modèle iconique
-// Reprend la structure du tutoriel Vue Mastery :
-// variantes de couleur, @mouseover, :style, computed, props, $emit, avis
+// <product-display> component — the iconic model
+// Follows the structure of the Vue Mastery tutorial:
+// color variants, @mouseover, :style, computed, props, $emit, reviews
 // =====================================================
 app.component("product-display", {
   props: {
@@ -16,11 +16,11 @@ app.component("product-display", {
       price: 189,
       selectedVariant: 0,
       selectedSize: 42,
-      details: ["Cuir italien pleine fleur", "Semelle intérieure à mémoire de forme", "Fabriquée au Portugal"],
+      details: ["Full-grain Italian leather", "Memory foam insole", "Made in Portugal"],
       sizes: [38, 39, 40, 41, 42, 43, 44, 45],
       variants: FEATURED_VARIANTS,
       reviews: [
-        { name: "Inès", review: "Confortable dès le premier jour, finitions parfaites.", rating: 5, recommend: "Oui" }
+        { name: "Inès", review: "Comfortable from day one, flawless finish.", rating: 5, recommend: "Yes" }
       ]
     };
   },
@@ -39,10 +39,10 @@ app.component("product-display", {
       return this.variants[this.selectedVariant].quantity > 0;
     },
     shipping() {
-      return this.premium ? "Livraison offerte" : "Livraison 4,99 €";
+      return this.premium ? "Free shipping" : "Shipping €4.99";
     },
     formattedPrice() {
-      return new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(this.price);
+      return new Intl.NumberFormat("en-US", { style: "currency", currency: "EUR" }).format(this.price);
     }
   },
 
@@ -78,19 +78,19 @@ app.component("product-display", {
       </div>
 
       <div class="product__info" v-reveal="120">
-        <p class="eyebrow">Iconique</p>
+        <p class="eyebrow">Iconic</p>
         <h2 class="product__title">{{ product }}</h2>
         <p class="product__price">{{ formattedPrice }}</p>
 
-        <p v-if="inStock" class="stock stock--ok">Disponible — {{ colorName }}</p>
-        <p v-else class="stock stock--out">Épuisé en {{ colorName }}</p>
+        <p v-if="inStock" class="stock stock--ok">Available — {{ colorName }}</p>
+        <p v-else class="stock stock--out">Sold out in {{ colorName }}</p>
         <p class="product__shipping">{{ shipping }}</p>
 
         <ul class="product__details">
           <li v-for="detail in details" :key="detail">{{ detail }}</li>
         </ul>
 
-        <p class="label">Couleur</p>
+        <p class="label">Color</p>
         <div class="swatches">
           <button
             v-for="(variant, index) in variants"
@@ -104,7 +104,7 @@ app.component("product-display", {
             @click="updateVariant(index)"></button>
         </div>
 
-        <p class="label">Pointure</p>
+        <p class="label">Size</p>
         <ul class="sizes">
           <li v-for="size in sizes" :key="size">
             <button
@@ -120,7 +120,7 @@ app.component("product-display", {
           class="btn btn--dark btn--wide"
           :class="{ 'btn--disabled': !inStock }"
           :disabled="!inStock"
-          @click="addToCart">{{ inStock ? 'Ajouter au panier' : 'Indisponible' }}</button>
+          @click="addToCart">{{ inStock ? 'Add to cart' : 'Unavailable' }}</button>
       </div>
 
       <div id="avis" class="product__reviews">
