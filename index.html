@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="élan — footwear house. Collection, signature model and inventory management, built with Vue.js.">
-  <title>élan — Footwear</title>
+  <meta name="description" content="élan — shoe house. Collection, iconic model and inventory management, built with Vue.js.">
+  <title>élan — Shoes</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,19 +19,19 @@
   <div id="app" v-cloak>
 
     <!-- ===================== TOP BAR + NAVIGATION ===================== -->
-    <div class="topbar">Free shipping on orders of €100 or more · Code <strong>{{ promoCode }}</strong> — 25% off the winter collection</div>
+    <div class="topbar">Free shipping over €100 · Code <strong>{{ promoCode }}</strong>: −25% on the winter collection</div>
 
     <header class="nav" :class="{ 'nav--scrolled': scrolled, 'nav--open': menuOpen }">
       <nav class="nav__inner">
         <ul class="nav__links nav__links--left">
           <li><a href="#collection" @click.prevent="scrollTo('collection')">Collection</a></li>
-          <li><a href="#iconique" @click.prevent="scrollTo('iconique')">Signature</a></li>
+          <li><a href="#iconique" @click.prevent="scrollTo('iconique')">Iconic</a></li>
         </ul>
 
         <a href="#top" class="nav__logo" @click.prevent="scrollTo('top')">{{ brand }}<span>.</span></a>
 
         <ul class="nav__links nav__links--right">
-          <li><a href="#gestion" @click.prevent="scrollTo('gestion')">Inventory</a></li>
+          <li><a href="#gestion" @click.prevent="scrollTo('gestion')">Management</a></li>
           <li><a href="#avis" @click.prevent="scrollTo('avis')">Reviews</a></li>
         </ul>
 
@@ -51,8 +51,8 @@
       <transition name="slide-down">
         <ul v-show="menuOpen" class="nav__mobile">
           <li><a href="#collection" @click.prevent="scrollTo('collection')">Collection</a></li>
-          <li><a href="#iconique" @click.prevent="scrollTo('iconique')">Signature</a></li>
-          <li><a href="#gestion" @click.prevent="scrollTo('gestion')">Inventory</a></li>
+          <li><a href="#iconique" @click.prevent="scrollTo('iconique')">Iconic</a></li>
+          <li><a href="#gestion" @click.prevent="scrollTo('gestion')">Management</a></li>
           <li><a href="#avis" @click.prevent="scrollTo('avis')">Reviews</a></li>
         </ul>
       </transition>
@@ -64,23 +64,23 @@
       <section class="hero">
         <div class="hero__glow"></div>
         <div class="hero__text" :style="heroTextStyle">
-          <p class="eyebrow eyebrow--light">Winter 2026 Collection</p>
+          <p class="eyebrow eyebrow--light">Winter Collection 2026</p>
           <h1 class="hero__title">{{ tagline }}</h1>
-          <p class="hero__subtitle">Footwear designed down to the smallest detail. And a store managed with the same precision.</p>
+          <p class="hero__subtitle">Shoes designed down to the last detail. And a store run with the same precision.</p>
           <div class="hero__ctas">
-            <a href="#collection" class="btn btn--light" @click.prevent="scrollTo('collection')">Explore</a>
-            <a href="#gestion" class="btn btn--ghost" @click.prevent="scrollTo('gestion')">Manage inventory</a>
+            <a href="#collection" class="btn btn--light" @click.prevent="scrollTo('collection')">Discover</a>
+            <a href="#gestion" class="btn btn--ghost" @click.prevent="scrollTo('gestion')">Manage stock</a>
           </div>
-          <p class="hero__code">25% off with code <span>{{ promoCode }}</span></p>
+          <p class="hero__code">−25% with code <span>{{ promoCode }}</span></p>
         </div>
-        <img class="hero__shoe" :src="heroImage" alt="Levitating black and red sneaker" :style="heroShoeStyle">
+        <img class="hero__shoe" :src="heroImage" alt="Black and red sneaker floating in the air" :style="heroShoeStyle">
         <div class="hero__scroll" aria-hidden="true"><span></span></div>
       </section>
 
-      <!-- ===================== MANIFESTO ===================== -->
+      <!-- ===================== STATEMENT ===================== -->
       <section class="statement">
         <p class="statement__text" v-reveal>
-          Every pair is <span>designed</span>, <span>tracked</span> and <span>managed</span> with precision. From the first sketch to your doorstep.
+          Every pair is <span>designed</span>, <span>tracked</span> and <span>managed</span> with precision. From the first sketch to your door.
         </p>
         <div class="stats">
           <div class="stat" v-reveal="0">
@@ -126,7 +126,7 @@
           </div>
         </div>
 
-        <p class="results">{{ filteredShoes.length }} model<span v-if="filteredShoes.length > 1">s</span></p>
+        <p class="results">{{ filteredShoes.length }} model<span v-if="filteredShoes.length !== 1">s</span></p>
 
         <transition-group v-if="filteredShoes.length" name="grid" tag="div" class="grid">
           <shoe-card
@@ -135,10 +135,10 @@
             :shoe="shoe"
             @add-to-cart="addToCart"></shoe-card>
         </transition-group>
-        <p v-else class="empty">No models match your search.</p>
+        <p v-else class="empty">No model matches your search.</p>
       </section>
 
-      <!-- ===================== IMMERSIVE BANNER ===================== -->
+      <!-- ===================== IMMERSIVE BAND ===================== -->
       <section class="band" :style="{ backgroundImage: 'url(' + bandImage + ')' }">
         <div class="band__overlay"></div>
         <div class="band__content" v-reveal>
@@ -147,16 +147,16 @@
         </div>
       </section>
 
-      <!-- ===================== SIGNATURE PRODUCT ===================== -->
+      <!-- ===================== ICONIC PRODUCT ===================== -->
       <section id="iconique" class="section section--soft">
         <product-display :premium="cartTotal >= 100" @add-to-cart="addToCart"></product-display>
       </section>
 
-      <!-- ===================== INVENTORY MANAGEMENT ===================== -->
+      <!-- ===================== STOCK MANAGEMENT ===================== -->
       <section id="gestion" class="section">
         <header class="section__head" v-reveal>
-          <p class="eyebrow">Inventory management</p>
-          <h2 class="section__title">Your inventory, at a glance.</h2>
+          <p class="eyebrow">Management area</p>
+          <h2 class="section__title">Your stock, at a glance.</h2>
         </header>
 
         <div class="kpis">
@@ -165,7 +165,7 @@
             <p class="kpi__value">{{ totalPairs }}</p>
           </div>
           <div class="kpi" v-reveal="80">
-            <p class="kpi__label">Inventory value</p>
+            <p class="kpi__label">Stock value</p>
             <p class="kpi__value">{{ formatPrice(stockValue) }}</p>
           </div>
           <div class="kpi" :class="{ 'kpi--alert': lowStockCount > 0 }" v-reveal="160">
@@ -247,7 +247,7 @@
     </transition>
   </div>
 
-  <!-- Data, application, components, then mounting -->
+  <!-- Data, app, components, then mount -->
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
   <script src="js/components/ShoeCard.js"></script>
