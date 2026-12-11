@@ -1,6 +1,6 @@
 // =====================================================
-// Composant <inventory-manager> — gestion du stock
-// Props (liste des chaussures) + événements émis vers le parent
+// <inventory-manager> component — stock management
+// Props (list of shoes) + events emitted to the parent
 // =====================================================
 app.component("inventory-manager", {
   props: {
@@ -22,15 +22,15 @@ app.component("inventory-manager", {
 
   methods: {
     status(shoe) {
-      if (shoe.stock === 0) return { label: "Rupture", cls: "pill--out" };
-      if (shoe.stock <= 5) return { label: "Stock faible", cls: "pill--low" };
-      return { label: "En stock", cls: "pill--ok" };
+      if (shoe.stock === 0) return { label: "Out of stock", cls: "pill--out" };
+      if (shoe.stock <= 5) return { label: "Low stock", cls: "pill--low" };
+      return { label: "In stock", cls: "pill--ok" };
     },
     price(value) {
-      return new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(value);
+      return new Intl.NumberFormat("en-US", { style: "currency", currency: "EUR" }).format(value);
     },
     remove(shoe) {
-      if (window.confirm(`Supprimer « ${shoe.name} » de l'inventaire ?`)) {
+      if (window.confirm(`Delete "${shoe.name}" from the inventory?`)) {
         this.$emit("delete-shoe", shoe.id);
       }
     }
@@ -40,11 +40,11 @@ app.component("inventory-manager", {
     /*html*/
     `<div class="inventory">
       <div class="inventory__head">
-        <h3 class="form__title">Inventaire</h3>
+        <h3 class="form__title">Inventory</h3>
         <label class="toggle">
           <input type="checkbox" v-model="onlyLow">
           <span class="toggle__track"></span>
-          Stock faible uniquement
+          Low stock only
         </label>
       </div>
 
@@ -52,11 +52,11 @@ app.component("inventory-manager", {
         <table class="table">
           <thead>
             <tr>
-              <th>Modèle</th>
-              <th>Catégorie</th>
-              <th>Prix</th>
+              <th>Model</th>
+              <th>Category</th>
+              <th>Price</th>
               <th>Stock</th>
-              <th>Statut</th>
+              <th>Status</th>
               <th></th>
             </tr>
           </thead>
@@ -72,17 +72,17 @@ app.component("inventory-manager", {
               <td>{{ price(shoe.price) }}</td>
               <td>
                 <div class="stepper">
-                  <button type="button" aria-label="Retirer une paire" @click="$emit('update-stock', { id: shoe.id, delta: -1 })">−</button>
+                  <button type="button" aria-label="Remove a pair" @click="$emit('update-stock', { id: shoe.id, delta: -1 })">−</button>
                   <span>{{ shoe.stock }}</span>
-                  <button type="button" aria-label="Ajouter une paire" @click="$emit('update-stock', { id: shoe.id, delta: 1 })">+</button>
+                  <button type="button" aria-label="Add a pair" @click="$emit('update-stock', { id: shoe.id, delta: 1 })">+</button>
                 </div>
               </td>
               <td><span class="pill" :class="status(shoe).cls">{{ status(shoe).label }}</span></td>
-              <td><button type="button" class="link-btn" @click="remove(shoe)">Supprimer</button></td>
+              <td><button type="button" class="link-btn" @click="remove(shoe)">Delete</button></td>
             </tr>
           </transition-group>
         </table>
-        <p v-if="rows.length === 0" class="empty">Aucun modèle à afficher.</p>
+        <p v-if="rows.length === 0" class="empty">No models to display.</p>
       </div>
     </div>`
 });
